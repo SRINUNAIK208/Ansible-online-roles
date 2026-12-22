@@ -4,6 +4,11 @@
     name: common
     tasks_from: app-setup
 
+- name: install C++ compiler
+  ansible.builtin.dnf:
+    name: gcc-c++
+    state: present
+
 - name: nodejs setup
   include_role:
     name: common
@@ -16,8 +21,5 @@
 
 
 
-- name: install C++ compiler
-  ansible.builtin.dnf:
-    name: gcc-c++
-    state: present
+
   
