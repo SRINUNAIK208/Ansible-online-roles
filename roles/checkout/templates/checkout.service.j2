@@ -1,0 +1,28 @@
+
+[Unit]
+Description=Online Boutique Checkout Service
+After=network.target
+
+[Service]
+User=botique
+Group=botique
+WorkingDirectory=/app/checkout/
+
+Environment="PORT=5050"
+Environment="ENABLE_TRACING=0"
+Environment="ENABLE_PROFILER=0"
+
+Environment="SHIPPING_SERVICE_ADDR={{ SHIPPING_HOST }}:50051"
+Environment="PRODUCT_CATALOG_SERVICE_ADDR={{ PRODUCT_HOST }}:3550"
+Environment="CART_SERVICE_ADDR={{CART_HOST }}:7070"
+Environment="CURRENCY_SERVICE_ADDR={{ CURRENCY_HOST }}:7000"
+Environment="EMAIL_SERVICE_ADDR={{ EMAIL_HOST }}:8080"
+Environment="PAYMENT_SERVICE_ADDR={{ PAYMENT_HOST }}:50051"
+
+ExecStart=/app/checkout/checkout
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

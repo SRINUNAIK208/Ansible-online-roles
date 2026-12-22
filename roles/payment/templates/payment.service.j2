@@ -1,0 +1,20 @@
+[Unit]
+Description=Online Boutique Payment Service
+After=network.target
+
+[Service]
+User=botique
+Group=botique
+WorkingDirectory=/app/payment
+
+Environment="PORT=50051"
+Environment="DISABLE_PROFILER=1"
+Environment="ENABLE_TRACING=0"
+
+ExecStart=/usr/bin/node /app/payment/index.js
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,20 @@
+[Unit]
+Description=Online Boutique Email Service
+After=network.target
+
+[Service]
+User=botique
+Group=botique
+WorkingDirectory=/app/email
+
+Environment="PORT=8080"
+Environment="DISABLE_PROFILER=1"
+Environment="ENABLE_TRACING=0"
+
+ExecStart=/usr/bin/python3 /app/email/email_server.py
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

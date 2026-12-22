@@ -1,0 +1,6 @@
+PRODUCT_HOST: product-dev.srinunaik.online 
+CURRENCY_HOST: currency-dev.srinunaik.online 
+CART_HOST: cart-dev.srinunaik.online 
+RECOMMENDATION_HOST: recommendation-dev.srinunaik.online 
+CHECKOUT_HOST: checkout-dev.srinunaik.online
+SHIPPING_HOST: shipping-dev.srinunaik.online 

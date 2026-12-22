@@ -1,0 +1,25 @@
+[Unit]
+Description=Online Boutique Frontend
+After=network.target
+
+[Service]
+User=botique
+Group=botique
+WorkingDirectory=/app/frontend
+
+Environment="PORT=8080"
+Environment="LISTEN_ADDR=0.0.0.0"
+Environment="PRODUCT_CATALOG_SERVICE_ADDR={{ PRODUCT_HOST }}:3550"
+Environment="CURRENCY_SERVICE_ADDR={{ CURRENCY_HOST }}:7000"
+Environment="CART_SERVICE_ADDR={{ CART_HOST }}:7070"
+Environment="RECOMMENDATION_SERVICE_ADDR={{ RECOMMEDATION_HOST }}:8080"
+Environment="CHECKOUT_SERVICE_ADDR={{ CHECKOUT_HOST }}:5050"
+Environment="SHIPPING_SERVICE_ADDR={{ SHIPPING_HOST }}:50051"
+Environment="AD_SERVICE_ADDR=10.0.1.70:9555"
+Environment="SHOPPING_ASSISTANT_SERVICE_ADDR=10.0.1.80:8080"
+
+ExecStart=/app/frontend/frontend
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

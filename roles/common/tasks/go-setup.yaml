@@ -1,0 +1,16 @@
+  - name: install go language
+    ansible.builtin.dnf:
+     name: golang-1.25.9-1.el9_7
+     state: present
+
+     
+  - name: download the dependencies 
+    ansible.builtin.command: go mod download
+    args:
+      chdir: "/app/{{ component }}"
+    
+
+  - name: "build {{ component }} appplication"
+    ansible.builtin.command: go build -o {{ component }} . 
+    args:
+      chdir: "/app/{{ component }}"

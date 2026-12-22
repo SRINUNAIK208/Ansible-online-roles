@@ -1,0 +1,22 @@
+
+[Unit]
+Description=Online Boutique Recommendation Service
+After=network.target
+
+[Service]
+User=botique
+Group=botique
+WorkingDirectory=/app/recommendation/
+
+Environment="PORT=8080"
+Environment="DISABLE_PROFILER=1"
+Environment="ENABLE_TRACING=0"
+Environment="PRODUCT_CATALOG_SERVICE_ADDR={{ PRODUCT_HOST }}:3550"
+
+ExecStart=/usr/bin/python3 /app/recommendation/recommendation_server.py
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+  - name: install nodejs 
+    ansible.builtin.dnf:
+      name: 
+      - python3
+      - gcc
+      - python3-devel
+      state: present 
+
+  
+  - name: install the dependencies 
+    ansible.builtin.pip:
+      requirements: /app/email/requirements.txt
+    
+  

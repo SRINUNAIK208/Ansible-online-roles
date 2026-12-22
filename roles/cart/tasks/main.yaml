@@ -1,0 +1,15 @@
+- name: application setup 
+  include_role:
+    name: common
+    tasks_from: app-setup 
+
+- name: dotnet setup 
+  include_role:
+    name: common
+    tasks_from: dotnet-setup 
+
+- name: systemd setup 
+  include_role:
+    name: common 
+    tasks_from: systemd-setup
+   

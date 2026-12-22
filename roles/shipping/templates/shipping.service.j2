@@ -1,0 +1,22 @@
+
+[Unit]
+Description=Online Boutique Shipping Service
+After=network.target
+
+[Service]
+User=botique
+Group=botique
+WorkingDirectory=/app/shipping
+
+Environment="PORT=50051"
+Environment="DISABLE_TRACING=1"
+Environment="DISABLE_PROFILER=1"
+Environment="DISABLE_STATS=1"
+
+ExecStart=/app/shipping/shipping
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

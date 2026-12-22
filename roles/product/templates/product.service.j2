@@ -1,0 +1,19 @@
+[Unit]
+Description=Online Boutique Product Catalog Service
+After=network.target
+
+[Service]
+User=botique
+Group=botique
+WorkingDirectory=/app/product
+
+Environment="PORT=3550"
+Environment="DISABLE_PROFILER=1"
+
+ExecStart=/app/product/product
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

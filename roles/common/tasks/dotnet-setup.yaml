@@ -1,0 +1,20 @@
+
+  - name: install dotnet sdk
+    ansible.builtin.dnf:
+      name:
+        - dotnet-sdk-10.0
+        - git
+      state: present
+
+     
+  - name: publish cartservice application
+    ansible.builtin.command: >
+      dotnet publish cartservice.csproj
+      -r linux-x64
+      -p:PublishSingleFile=true
+      --self-contained true
+      -c Release
+      -o out
+    args:
+      chdir: /app/cart
+    

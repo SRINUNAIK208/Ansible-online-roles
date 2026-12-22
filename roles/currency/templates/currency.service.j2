@@ -1,0 +1,21 @@
+
+[Unit]
+Description=Online Boutique Currency Service
+After=network.target
+
+[Service]
+User=botique
+Group=botique
+WorkingDirectory=/app/currency
+
+Environment="PORT=7000"
+Environment="DISABLE_PROFILER=1"
+Environment="ENABLE_TRACING=0"
+
+ExecStart=/usr/bin/node /app/currency/server.js
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

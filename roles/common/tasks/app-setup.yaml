@@ -1,0 +1,26 @@
+
+  - name: create botique system user 
+    ansible.builtin.user:
+      name: botique
+      shell: /sbin/nologin
+      system: true 
+      home: /app 
+
+  - name: create appplication directory 
+    ansible.builtin.file:
+      path: /app/{{ component }}
+      state: directory
+      
+
+  - name: download ths cart code form git
+    ansible.builtin.get_url:
+      url: 'https://online-boutique-deployment-artifacts.s3.us-east-1.amazonaws.com/{{ component }}.zip'
+      dest: /tmp/{{ component }}.zip
+    
+
+  - name: untar the currency code
+    ansible.builtin.unarchive:
+      src: /tmp/{{ component }}.zip
+      dest: /app/{{ component }}
+      remote_src: yes
+  
