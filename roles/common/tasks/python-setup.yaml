@@ -9,6 +9,6 @@
   
   - name: install the dependencies 
     ansible.builtin.pip:
-      requirements: /app/email/requirements.txt
+      requirements: "/app/{{ component }}/requirements.txt"
     
   
