@@ -1,5 +1,5 @@
 PRODUCT_HOST: product.backend-dev.srinunaik.online 
-CURRENCY_HOST: currency.backned-dev.srinunaik.online 
+CURRENCY_HOST: currency.backend-dev.srinunaik.online 
 CART_HOST: cart.backend-dev.srinunaik.online 
 RECOMMENDATION_HOST: recommendation.backend-dev.srinunaik.online 
 CHECKOUT_HOST: checkout.backend-dev.srinunaik.online
